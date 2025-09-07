@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\..\Contracts\src\EventManagement.Contracts.Events\EventManagement.Contracts.Events.csproj" />
+		<ProjectReference Include="..\EventManagement.Events.Domain\EventManagement.Events.Domain.csproj" />
+		<PackageReference Include="Elnajjar.CQRS" Version="0.5.0" />
+		<PackageReference Include="FluentValidation" Version="12.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="9.0.8" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+</Project>

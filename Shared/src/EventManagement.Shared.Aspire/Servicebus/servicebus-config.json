@@ -1,0 +1,139 @@
+﻿{
+	"UserConfig": {
+		"Namespaces": [
+			{
+				"Name": "sbemulatorns",
+				"Topics": [
+					{
+						"Name": "entryaction-local",
+						"Properties": {
+							"DefaultMessageTimeToLive": "PT1H",
+							"DuplicateDetectionHistoryTimeWindow": "PT20S",
+							"RequiresDuplicateDetection": false
+						},
+						"Subscriptions": [
+							{
+								"Name": "multiple-days-span",
+								"Properties": {
+									"DeadLetteringOnMessageExpiration": false,
+									"DefaultMessageTimeToLive": "PT1H",
+									"LockDuration": "PT1M",
+									"MaxDeliveryCount": 3,
+									"ForwardDeadLetteredMessagesTo": "",
+									"ForwardTo": "",
+									"RequiresSession": false
+								},
+								"Rules": [
+									{
+										"Name": "supportedactions",
+										"Properties": {
+											"FilterType": "Sql",
+											"SqlFilter": {
+												"SqlExpression": "supportedactions IS NOT NULL AND supportedactions IN ('Stopped')"
+											}
+										}
+									}
+								]
+							},
+							{
+								"Name": "employee-project-progress",
+								"Properties": {
+									"DeadLetteringOnMessageExpiration": false,
+									"DefaultMessageTimeToLive": "PT1H",
+									"LockDuration": "PT1M",
+									"MaxDeliveryCount": 3,
+									"ForwardDeadLetteredMessagesTo": "",
+									"ForwardTo": "",
+									"RequiresSession": false
+								},
+								"Rules": [
+									{
+										"Name": "supportedactions",
+										"Properties": {
+											"FilterType": "Sql",
+											"SqlFilter": {
+												"SqlExpression": "supportedactions IS NOT NULL AND supportedactions IN ('Stopped', 'Edited', 'Added', 'Deleted')"
+											}
+										}
+									}
+								]
+							},
+							{
+								"Name": "contract-progress-calculation",
+								"Properties": {
+									"DeadLetteringOnMessageExpiration": false,
+									"DefaultMessageTimeToLive": "PT1H",
+									"LockDuration": "PT1M",
+									"MaxDeliveryCount": 3,
+									"ForwardDeadLetteredMessagesTo": "",
+									"ForwardTo": "",
+									"RequiresSession": false
+								},
+								"Rules": [
+									{
+										"Name": "supportedactions",
+										"Properties": {
+											"FilterType": "Sql",
+											"SqlFilter": {
+												"SqlExpression": "supportedactions IS NOT NULL AND supportedactions IN ('Stopped', 'Edited', 'Added', 'Deleted')"
+											}
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"Name": "timeoffaction-local",
+						"Properties": {
+							"DefaultMessageTimeToLive": "PT1H",
+							"DuplicateDetectionHistoryTimeWindow": "PT20S",
+							"RequiresDuplicateDetection": false
+						},
+						"Subscriptions": [
+							{
+								"Name": "delete-vacation-event",
+								"Properties": {
+									"DeadLetteringOnMessageExpiration": false,
+									"DefaultMessageTimeToLive": "PT1H",
+									"LockDuration": "PT1M",
+									"MaxDeliveryCount": 3,
+									"ForwardDeadLetteredMessagesTo": "",
+									"ForwardTo": "",
+									"RequiresSession": false
+								}
+							},
+							{
+								"Name": "edit-vacation-event",
+								"Properties": {
+									"DeadLetteringOnMessageExpiration": false,
+									"DefaultMessageTimeToLive": "PT1H",
+									"LockDuration": "PT1M",
+									"MaxDeliveryCount": 3,
+									"ForwardDeadLetteredMessagesTo": "",
+									"ForwardTo": "",
+									"RequiresSession": false
+								}
+							},
+							{
+								"Name": "add-vacation-event",
+								"Properties": {
+									"DeadLetteringOnMessageExpiration": false,
+									"DefaultMessageTimeToLive": "PT1H",
+									"LockDuration": "PT1M",
+									"MaxDeliveryCount": 3,
+									"ForwardDeadLetteredMessagesTo": "",
+									"ForwardTo": "",
+									"RequiresSession": false
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"Logging": {
+			"Type": "File"
+		}
+	}
+}

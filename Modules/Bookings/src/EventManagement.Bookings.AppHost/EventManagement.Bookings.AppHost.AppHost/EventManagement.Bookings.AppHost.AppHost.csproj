@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<Sdk Name="Aspire.AppHost.Sdk" Version="9.0.0" />
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsAspireHost>true</IsAspireHost>
+		<UserSecretsId>0c84f78a-263c-4ebd-8b34-96ab82d0315b</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\..\..\Apps\src\EventManagement.API\EventManagement.API\EventManagement.API.csproj" />
+		<ProjectReference Include="..\..\..\..\..\Shared\src\EventManagement.Shared.Aspire\EventManagement.Shared.Aspire.csproj" IsAspireProjectResource="false" />
+		<PackageReference Include="Aspire.Hosting.AppHost" Version="9.3.1" />
+	</ItemGroup>
+
+</Project>
